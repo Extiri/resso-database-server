@@ -1,0 +1,19 @@
+services:
+  resso-server:
+    build: .
+    container_name: resso-server
+    ports:
+      - "5445:5445"
+    volumes:
+      - resso-data:/app/data
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5445
+      - DATABASE_URL=sqlite+aiosqlite:///./data/resso.db
+      - RESSO_TOKENS=${RESSO_TOKENS}
+      - CORS_ORIGINS=*
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+volumes:
+  resso-data:
